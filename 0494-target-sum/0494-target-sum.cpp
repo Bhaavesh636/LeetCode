@@ -1,26 +1,25 @@
 class Solution {
 public:
     int findTargetSumWays(vector<int>& nums, int target) {
-        int sum = 0;
-
-        for (int x : nums) {
-            sum += x;
+        int sum=0;
+        for(int num:nums){
+            sum+=num;
         }
 
-        if (abs(target) > sum || (sum + target) % 2 != 0) {
-            return 0;
-        }
+        if(abs(target)>sum) return 0;
+        if((sum+target) %2 !=0) return 0;
 
-        int s = (sum + target) / 2;
-        vector<int> dp(s + 1, 0);
-        dp[0] = 1;
+        int req=(sum+target)/2;
 
-        for (int x : nums) {
-            for (int j = s; j >= x; j--) {
-                dp[j] += dp[j - x];
+        vector<int>dp(req+1,0);
+        dp[0]=1;
+
+        for(int num:nums){
+            for(int i=req;i>=num;i--){
+                dp[i]+=dp[i-num];
             }
         }
 
-        return dp[s];
+        return dp[req];
     }
 };
